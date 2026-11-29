@@ -157,59 +157,40 @@ window.FELADAT_ADATOK = {
       ]
     },
     {
-      cim: "7. Fizikai fogalmak keresztrejtvénye",
-      tipus: "crossword",
+      cim: "7. Tüzelőanyagok égéshője és fűtőértéke",
+      tipus: "multi",
       pont: 6,
-      leiras: "Oldd meg az energetikai témájú keresztrejtvényt a meghatározások segítségével! (V = vízszintes, F = függőleges)",
-      szavak: [
-        {
-          szam: 1,
-          sor: 2,
-          oszlop: 1,
-          irany: "V",
-          szo: "JOULE",
-          meghatarozas: "Az energia és a munka SI-mértékegysége (jelölése: J)."
-        },
-        {
-          szam: 2,
-          sor: 1,
-          oszlop: 4,
-          irany: "F",
-          szo: "OLAJ",
-          meghatarozas: "Fosszilis folyékony energiahordozó, amelyből benzint is finomítanak."
-        },
-        {
-          szam: 3,
-          sor: 4,
-          oszlop: 2,
-          irany: "V",
-          szo: "KAZÁN",
-          meghatarozas: "A hőerőművekben itt égetik el a tüzelőanyagot, és itt gőzölögtetik el a vizet."
-        },
-        {
-          szam: 4,
-          sor: 3,
-          oszlop: 6,
-          irany: "F",
-          szo: "NAP",
-          meghatarozas: "Földünk legfőbb megújuló energiaforrása, amely sugárzásával meleget és fényt ad."
-        },
-        {
-          szam: 5,
-          sor: 6,
-          oszlop: 1,
-          irany: "V",
-          szo: "TURBINA",
-          meghatarozas: "Lapátkerekes erőgép, amelyet gőz, víz vagy szél hoz forgásba."
-        },
-        {
-          szam: 6,
-          sor: 5,
-          oszlop: 4,
-          irany: "F",
-          szo: "WATT",
-          meghatarozas: "A teljesítmény SI-mértékegysége (1 J/s)."
-        }
+      leiras: "Tanulmányozd az alábbi oszlopdiagramot néhány gyakori tüzelőanyag átlagos égéshőjéről, majd jelöld meg az ÖSSZES igaz állítást!",
+      szituacio: "Az égéshő (H) megmutatja, hogy 1 kg tüzelőanyag tökéletes elégetésekor hány megajoule (MJ) hőenergia szabadul fel.",
+      svg: `<svg viewBox="0 0 440 165" width="100%" style="max-width:460px; display:block; margin:10px auto; background:#f8fafc; border-radius:8px; border:1px solid #cbd5e1;">
+        <text x="220" y="20" font-family="sans-serif" font-size="12" fill="#1e293b" font-weight="bold" text-anchor="middle">Tüzelőanyagok átlagos égéshője (MJ/kg)</text>
+        <line x1="45" y1="130" x2="415" y2="130" stroke="#64748b" stroke-width="2"/>
+        <line x1="45" y1="30" x2="45" y2="130" stroke="#64748b" stroke-width="2"/>
+        <text x="38" y="38" font-family="sans-serif" font-size="10" fill="#475569" text-anchor="end">50</text>
+        <text x="38" y="84" font-family="sans-serif" font-size="10" fill="#475569" text-anchor="end">25</text>
+        <text x="38" y="130" font-family="sans-serif" font-size="10" fill="#475569" text-anchor="end">0</text>
+        <rect x="65" y="101" width="45" height="29" fill="#a16207"/>
+        <text x="87" y="96" font-family="sans-serif" font-size="10" fill="#1e293b" font-weight="bold" text-anchor="middle">15</text>
+        <text x="87" y="146" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Száraz tűzifa</text>
+        <rect x="145" y="92" width="45" height="38" fill="#57534e"/>
+        <text x="167" y="87" font-family="sans-serif" font-size="10" fill="#1e293b" font-weight="bold" text-anchor="middle">20</text>
+        <text x="167" y="146" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Barnaszén</text>
+        <rect x="225" y="73" width="45" height="57" fill="#1e293b"/>
+        <text x="247" y="68" font-family="sans-serif" font-size="10" fill="#1e293b" font-weight="bold" text-anchor="middle">30</text>
+        <text x="247" y="146" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Feketeszén</text>
+        <rect x="305" y="46" width="45" height="84" fill="#dc2626"/>
+        <text x="327" y="41" font-family="sans-serif" font-size="10" fill="#1e293b" font-weight="bold" text-anchor="middle">44</text>
+        <text x="327" y="146" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Benzin</text>
+        <rect x="370" y="38" width="35" height="92" fill="#0284c7"/>
+        <text x="387" y="33" font-family="sans-serif" font-size="10" fill="#1e293b" font-weight="bold" text-anchor="middle">48</text>
+        <text x="387" y="146" font-family="sans-serif" font-size="10" fill="#334155" text-anchor="middle">Földgáz</text>
+      </svg>`,
+      opciok: [
+        { szoveg: "1 kg feketeszén elégetésekor pontosan kétszer annyi hő szabadul fel, mint 1 kg száraz tűzifa elégetésekor.", helyes: true },
+        { szoveg: "2 kg barnaszén elégetésével több hőenergiát nyerünk, mint 1 kg földgáz elégetésével.", helyes: false },
+        { szoveg: "A diagramon szereplő anyagok közül ugyanakkora tömeg esetén a földgáz adja a legtöbb hőenergiát.", helyes: true },
+        { szoveg: "3 kg száraz tűzifa elégetésekor összesen 45 MJ hőenergia szabadul fel.", helyes: true },
+        { szoveg: "A vizes, frissen kivágott fa égéshője magasabb, mint a száraz tűzifáé, mert a víz is éghető.", helyes: false }
       ]
     }
   ]
