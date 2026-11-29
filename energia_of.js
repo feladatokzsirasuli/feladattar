@@ -41,7 +41,7 @@ window.FELADAT_ADATOK = {
       tipus: "drag_words",
       pont: 6,
       leiras: "Húzd a megfelelő fizikai fogalmakat és mértékegységeket a szöveg üres helyeire!",
-      szoveg: "A tüzelőanyagok minőségét az *égéshő* jellemzi, amely megmutatja, hogy 1 kg anyag tökéletes elégetésekor mennyi hő szabadul fel. Mértékegysége a *MJ/kg*. A gépek munkavégző képességének gyorsaságát a *teljesítmény* adja meg, amely az elvégzett munka és az eltelt idő hányadosa, mértékegysége a *watt*. Mivel minden energiaátalakítás során keletkezik veszteség (főként hő formájában), a hasznos és a befektetett energia arányát kifejező *hatásfok* értéke mindig kisebb, mint *100%*.",
+      szoveg: "A tüzelőanyagok minőségét az *égéshő* jellemzi, amely megmutatja, hogy 1 kg anyag tökéletes elégetésekor mennyi hő szabadul fel. Mértékegysége a *kJ/kg*. A gépek munkavégző képességének gyorsaságát a *teljesítmény* adja meg, amely az elvégzett munka és az eltelt idő hányadosa, mértékegysége a *watt*. Mivel minden energiaátalakítás során keletkezik veszteség (főként hő formájában), a hasznos és a befektetett energia arányát kifejező *hatásfok* értéke mindig kisebb, mint *100%*.",
       extra: ["fajhő", "joule", "120%", "kWh"]
     },
     {
@@ -61,10 +61,10 @@ window.FELADAT_ADATOK = {
         <text x="150" y="95" font-family="sans-serif" font-size="11" fill="#475569">3. Munkavégzés → 4. Kipufogás</text>
       </svg>`,
       lepesek: [
-        "1. ütem: A szívószelep kinyit, a lefelé mozgó dugattyú benzin-levegő keveréket szív a hengerbe.",
-        "2. ütem: Mindkét szelep zárva van, a felfelé mozgó dugattyú összenyomja a gázkeveréket, amely így felmelegszik.",
-        "3. ütem: A gyújtógyertya szikrája begyújtja a keveréket, a kitáguló forró gáz nagy erővel lefelé löki a dugattyút.",
-        "4. ütem: A kipufogószelep kinyit, a felfelé haladó dugattyú kitolja az elégett füstgázokat a hengerből.",
+        "A szívószelep kinyit, a lefelé mozgó dugattyú benzin-levegő keveréket szív a hengerbe.",
+        "Mindkét szelep zárva van, a felfelé mozgó dugattyú összenyomja a gázkeveréket, amely így felmelegszik.",
+        "A gyújtógyertya szikrája begyújtja a keveréket, a kitáguló forró gáz nagy erővel lefelé löki a dugattyút.",
+        "A kipufogószelep kinyit, a felfelé haladó dugattyú kitolja az elégett füstgázokat a hengerből.",
         "A főtengely két teljes fordulatot tett meg, és a ciklus kezdődik elölről."
       ]
     },
@@ -130,8 +130,8 @@ window.FELADAT_ADATOK = {
       tipus: "blanks",
       pont: 6,
       leiras: "Olvasd el a szituációt, végezd el a szükséges számításokat, és írd be a hiányzó adatokat a szövegbe!",
-      szituacio: "Kovácsék lecserélik a nappaliban lévő 5 darab régi, egyenként 60 W-os hagyományos izzót 5 darab, egyenként 10 W-os LED-égőre. A lámpák naponta átlagosan 4 órát világítanak. Az elektromos energia ára 40 Ft/kWh.",
-      szoveg: "Az 5 darab régi izzó együttes teljesítménye [300|300 W] watt volt, míg az új LED-égőké összesen csak [50|50 W] watt. Így a csere óránként [250|250 W] watt teljesítmény-megtakarítást jelent. Napi 4 óra használat mellett ez naponta [1|1 kWh|1,0] kilowattóra (kWh) energiamegtakarítást eredményez. Egy 30 napos hónap alatt a család [30|30 kWh] kWh áramot spórol meg, ami a villanyszámlán havonta [1200|1200 Ft|1 200] forint megtakarítást jelent."
+      szituacio: "Kovácsék lecserélik a nappaliban lévő 5 darab régi, egyenként 60 W-os hagyományos izzót 5 darab, egyenként 10 W-os LED-lámpára. A lámpák naponta átlagosan 4 órát világítanak. Az elektromos energia ára 40 Ft/kWh.",
+      szoveg: "Az 5 darab régi izzó együttes teljesítménye [300|300 W] watt volt, míg az új LED-lámpáké összesen csak [50|50 W] watt. Így a csere óránként [250|250 W] watt teljesítmény-megtakarítást jelent. Napi 4 óra használat mellett ez naponta [1|1 kWh|1,0] kilowattóra (kWh) energiamegtakarítást eredményez. Egy 30 napos hónap alatt a család [30|30 kWh] kWh áramot spórol meg, ami a villanyszámlán havonta [1200|1200 Ft|1 200] forint megtakarítást jelent."
     },
     {
       cim: "6. Hatásfok és tudatos energiatakarékosság",
@@ -161,7 +161,7 @@ window.FELADAT_ADATOK = {
       tipus: "multi",
       pont: 6,
       leiras: "Tanulmányozd az alábbi oszlopdiagramot néhány gyakori tüzelőanyag átlagos égéshőjéről, majd jelöld meg az ÖSSZES igaz állítást!",
-      szituacio: "Az égéshő (H) megmutatja, hogy 1 kg tüzelőanyag tökéletes elégetésekor hány megajoule (MJ) hőenergia szabadul fel.",
+      szituacio: "Az égéshő (Lé) megmutatja, hogy 1 kg tüzelőanyag tökéletes elégetésekor hány megajoule (MJ) hőenergia szabadul fel.",
       svg: `<svg viewBox="0 0 440 165" width="100%" style="max-width:460px; display:block; margin:10px auto; background:#f8fafc; border-radius:8px; border:1px solid #cbd5e1;">
         <text x="220" y="20" font-family="sans-serif" font-size="12" fill="#1e293b" font-weight="bold" text-anchor="middle">Tüzelőanyagok átlagos égéshője (MJ/kg)</text>
         <line x1="45" y1="130" x2="415" y2="130" stroke="#64748b" stroke-width="2"/>
