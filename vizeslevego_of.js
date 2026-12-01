@@ -46,7 +46,7 @@ window.FELADAT_ADATOK = {
         { szoveg: "A párolgás csak 100 °C-on megy végbe, alacsonyabb hőmérsékleten nem.", helyes: false },
         { szoveg: "A forrás a folyadék egész tömegében végbemenő gyors párolgás.", helyes: true },
         { szoveg: "A fagyás és a lecsapódás során a környezet hőt vesz fel az anyagtól (hőleadással járó folyamatok).", helyes: true },
-        { szoveg: "A szublimáció során a folyékony anyag közvetlenül gáz halmazállapotúvá válik.", helyes: false }
+        { szoveg: "A lecsapódás során a gőz energiája nagyobb lesz.", helyes: false }
       ]
     },
     {
