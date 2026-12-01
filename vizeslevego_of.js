@@ -24,7 +24,7 @@ window.FELADAT_ADATOK = {
       tipus: "drag_words",
       pont: 6,
       leiras: "Húzd a megfelelő szavakat a szöveg üres helyeire! Vigyázz, két kakukktojás is van a szóbankban.",
-      szoveg: "A legtöbb anyag melegítés hatására *kiterjed*, lehűtéskor pedig *összehúzódik*. Ennek oka, hogy magasabb hőmérsékleten a részecskék *gyorsabban* mozognak, így nagyobb helyre van szükségük. A tiszta víz azonban rendhagyó módon viselkedik: *4* °C-on a legnagyobb a sűrűsége. Emiatt a mély tavak fenekén télen is *folyékony* marad a víz, a könnyebb *jég* pedig a felszínen úszik, megóvva a vízi élőlényeket a megfagyástól.",
+      szoveg: "A legtöbb anyag melegítés hatására *kitágul*, lehűtéskor pedig *összehúzódik*. Ennek oka, hogy magasabb hőmérsékleten a részecskék *gyorsabban* mozognak, így nagyobb helyre van szükségük. A tiszta víz azonban rendhagyó módon viselkedik: *4* °C-on a legnagyobb a sűrűsége. Emiatt a mély tavak fenekén télen is *folyékony* marad a víz, a könnyebb *jég* pedig a felszínen úszik, megóvva a vízi élőlényeket a megfagyástól.",
       extra: ["0", "lassabban"]
     },
     {
@@ -152,7 +152,7 @@ window.FELADAT_ADATOK = {
       pont: 4,
       leiras: "Számítsd ki a hiányzó értékeket a megadott adatok alapján, és írd be a megfelelő számokat!",
       szituacio: "Egy 60 kg tömegű kiránduló télen hótalpakat csatol a bakancsára, hogy ne süllyedjen el a mély hóban. Egy hótalp talpfelülete 0,15 m² (így a két hótalp összfelülete 0,3 m²). A nehézségi gyorsulás g = 10 m/s².",
-      szoveg: "A kiránduló súlya (nyomóereje) összesen [600] N. Ha mindkét lábával a hóban áll, a hótalpak által a hóra kifejtett nyomás [2000] Pa, ami kilopascalban kifejezve [2] kPa. Ha a kiránduló az egyik lábát felemeli, és csak egy hótalpon áll, a hóra ható nyomás [4000] Pa értékre nő."
+      szoveg: "A kiránduló súlya (nyomóereje) összesen [600] N. Ha mindkét lábával a hóban áll, a hótalpak által a hóra kifejtett nyomás [2000] Pa, ami [2] kPa. Ha a kiránduló az egyik lábát felemeli, és csak egy hótalpon áll, a hóra ható nyomás [4000] Pa értékre nő."
     }
   ]
 };
