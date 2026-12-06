@@ -1178,7 +1178,7 @@
     });
   }
 
-  function checkCompletionAndSubmit() {
+function checkCompletionAndSubmit() {
     const totalTasks = feladatAdatok.feladatok.length;
     if (Object.keys(reszEredmenyek).length < totalTasks) return;
 
@@ -1211,12 +1211,6 @@
     };
 
     try { localStorage.setItem("bekuldve_" + fid, "1"); } catch (e) {}
-	  
-      score: vegsoElertPont,
-      max_score: vegsoMaxPont,
-      feladat: fname,
-      idobelyeg: new Date().toLocaleString("hu-HU")
-    };
 
     adatbazis.ref("Szorgalmi").push(vegsoEredmeny)
       .then(function() {
