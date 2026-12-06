@@ -1000,9 +1000,7 @@
   }
 
 
-
-
-  /* CHECK & SCORE */
+/* CHECK & SCORE */
   function checkTask(task, idx) {
     const el = document.getElementById("task-body-" + idx);
     const maxPts = task.pont || 0;
@@ -1071,7 +1069,6 @@
         return "<strong>" + c + ":</strong> " + names.join(", ");
       }).join("<br>");
     }
-    
     else if (task.tipus === "multi") {
       const opts = el.querySelectorAll(".multi-option");
       let totalCorrect = 0, goodPicks = 0, badPicks = 0;
@@ -1156,6 +1153,7 @@
     checkCompletionAndSubmit();
   }
 
+  
   function retryTask(task, idx) {
     const bodyEl = document.getElementById("task-body-" + idx);
     bodyEl.innerHTML = "";
