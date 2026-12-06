@@ -469,12 +469,56 @@
   firebase.initializeApp(firebaseConfig);
   const adatbazis = firebase.database();
 
-  let diakNeve = "";
+ let diakNeve = "";
+  let gepAzonosito = "";
   let marMentve = false;
   let feladatAdatok = null;
   let reszEredmenyek = {};
   let selectedChip = null;
   let selectedGroupItem = null;
+
+  function generalGepAzonosito() {
+    let tarolt = "";
+    try { tarolt = localStorage.getItem("fizika_gep_id") || ""; } catch (e) {}
+
+    const nyersAdatok = [
+      navigator.userAgent,
+      navigator.language,
+      screen.width + "x" + screen.height + "x" + screen.colorDepth,
+      new Date().getTimezoneOffset(),
+      navigator.hardwareConcurrency || "",
+      navigator.platform || ""
+    ].join("|");
+
+    let hash = 0;
+    for (let i = 0; i < nyersAdatok.length; i++) {
+      hash = ((hash << 5) - hash) + nyersAdatok.charCodeAt(i);
+      hash |= 0;
+    }
+    const hardverId = "HW" + Math.abs(hash).toString(36).toUpperCase();
+
+    if (!tarolt) {
+      tarolt = hardverId;
+      try { localStorage.setItem("fizika_gep_id", tarolt); } catch (e) {}
+    }
+    return hardverId;
+  }
+
+  function ervenyesMagyarNev(nev) {
+    const tiszta = nev.trim().replace(/\s+/g, " ");
+    const tiltott = ["teszt", "valaki", "senki", "nev", "név", "nevtelen", "névtelen", "proba", "próba", "asd", "qwe", "xyz", "aaa", "bbb", "diak", "diák", "tanulo", "tanuló"];
+    const szavak = tiszta.split(" ");
+    if (szavak.length < 2) return false;
+
+    const nevMinta = /^[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű-]{2,}$/;
+    for (let i = 0; i < szavak.length; i++) {
+      const szo = szavak[i];
+      if (!nevMinta.test(szo)) return false;
+      if (tiltott.indexOf(szo.toLowerCase()) !== -1) return false;
+      if (/(.)\1\1/i.test(szo)) return false;
+    }
+    return true;
+  }
 
   function getTemaParam() {
     const params = new URLSearchParams(window.location.search);
@@ -484,6 +528,7 @@
   }
 
   window.addEventListener("load", function() {
+    gepAzonosito = generalGepAzonosito();
     const tema = getTemaParam();
     const script = document.createElement("script");
     script.src = tema + ".js";
@@ -510,23 +555,41 @@
   }
 
   function kerjNevet() {
-    let beirtNev = prompt("Kérlek, add meg a teljes nevedet a feladat megkezdéséhez:");
-    if (beirtNev === null || beirtNev === undefined || beirtNev.trim() === "") {
-      alert("A név megadása kötelező a feladat elindításához!");
+    const fid = feladatAdatok.feladat_id || ("h5p_" + getTemaParam());
+    let helyiZart = false;
+    try {
+      if (localStorage.getItem("bekuldve_" + fid) === "1") helyiZart = true;
+    } catch (e) {}
+
+    let beirtNev = prompt("Kérlek, add meg a teljes nevedet (Vezetéknév Keresztnév, nagy kezdőbetűkkel):");
+    if (beirtNev === null || !ervenyesMagyarNev(beirtNev)) {
+      alert("Hibás névformátum!\n\nKérlek, a valódi teljes nevedet add meg (legalább két szó, nagy kezdőbetűvel, pl. Kiss János). Üres mező, becenevek és rövidítések nem elfogadottak!");
       kerjNevet();
       return;
     }
-    diakNeve = beirtNev.trim();
+
+    diakNeve = beirtNev.trim().replace(/\s+/g, " ");
     document.getElementById("hdr-student").textContent = diakNeve;
 
-    const fid = feladatAdatok.feladat_id || ("h5p_" + getTemaParam());
-    const ellenorzoKulcs = (diakNeve + "_" + fid).toLowerCase();
+    if (helyiZart) {
+      alert("Erről a laptopról már beküldték ezt a témakört! Gyakorolni szabad, de új pontszámot nem rögzít a rendszer.");
+      marMentve = true;
+      megjelenitSzabalyzatot();
+      return;
+    }
 
-    adatbazis.ref("Szorgalmi").orderByChild("nev_feladat").equalTo(ellenorzoKulcs).once("value")
-      .then(function(snapshot) {
-        if (snapshot.exists()) {
-          alert("Figyelem! Ezt a konkrét feladatsort ezzel a névvel (" + diakNeve + ") már egyszer beküldted! Gyakorolni szabad, de új pontszámot nem rögzítek a naplóba.");
+    const ellenorzoKulcs = (diakNeve + "_" + fid).toLowerCase();
+    const gepKulcs = (gepAzonosito + "_" + fid).toLowerCase();
+
+    Promise.all([
+      adatbazis.ref("Szorgalmi").orderByChild("nev_feladat").equalTo(ellenorzoKulcs).once("value"),
+      adatbazis.ref("Szorgalmi").orderByChild("gep_feladat").equalTo(gepKulcs).once("value")
+    ])
+      .then(function(eredmenyek) {
+        if (eredmenyek[0].exists() || eredmenyek[1].exists()) {
+          alert("Figyelem! Ezt a témakört ezzel a névvel vagy erről a laptopról már korábban beküldték! Gyakorolni szabad, de új pontszámot nem rögzítek a naplóba.");
           marMentve = true;
+          try { localStorage.setItem("bekuldve_" + fid, "1"); } catch (e) {}
         } else {
           marMentve = false;
         }
@@ -1139,6 +1202,21 @@
       name: diakNeve,
       feladat_id: fid,
       nev_feladat: (diakNeve + "_" + fid).toLowerCase(),
+	  
+	  const vegsoEredmeny = {
+      name: diakNeve,
+      feladat_id: fid,
+      nev_feladat: (diakNeve + "_" + fid).toLowerCase(),
+      gep_id: gepAzonosito,
+      gep_feladat: (gepAzonosito + "_" + fid).toLowerCase(),
+      score: vegsoElertPont,
+      max_score: vegsoMaxPont,
+      feladat: fname,
+      idobelyeg: new Date().toLocaleString("hu-HU")
+    };
+
+    try { localStorage.setItem("bekuldve_" + fid, "1"); } catch (e) {}
+	  
       score: vegsoElertPont,
       max_score: vegsoMaxPont,
       feladat: fname,
@@ -1157,4 +1235,4 @@
   }
 </script>
 </body>
-</html>F
+</html>
