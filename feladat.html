@@ -1072,7 +1072,7 @@
       }).join("<br>");
     }
     
-	else if (task.tipus === "multi") {
+    else if (task.tipus === "multi") {
       const opts = el.querySelectorAll(".multi-option");
       let totalCorrect = 0, goodPicks = 0, badPicks = 0;
       let solArr = [];
@@ -1089,14 +1089,6 @@
       });
       const aranyosPont = Math.round((goodPicks / Math.max(1, totalCorrect)) * maxPts);
       earned = Math.max(0, aranyosPont - badPicks);
-      solText = "Helyes válaszok: " + solArr.join("; ");
-    }
-	
-        if (cb.checked && isOk) { opt.classList.add("correct"); goodPicks++; }
-        else if (cb.checked && !isOk) { opt.classList.add("incorrect"); badPicks++; }
-      });
-      const rawScore = Math.max(0, goodPicks - badPicks);
-      earned = Math.round((rawScore / Math.max(1, totalCorrect)) * maxPts);
       solText = "Helyes válaszok: " + solArr.join("; ");
     }
     else if (task.tipus === "order") {
