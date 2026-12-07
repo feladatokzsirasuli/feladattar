@@ -485,6 +485,28 @@
     const nap = String(ma.getDate()).padStart(2, "0");
     return "Napi korlát " + ev + "-" + ho + "-" + nap;
   }
+  
+  function takaritsRegiNapiKorlatMappakat() {
+    const maiMappa = getNapiKorlatMappaNev();
+    adatbazis.ref().once("value")
+      .then(function(snapshot) {
+        if (!snapshot.exists()) return;
+        snapshot.forEach(function(child) {
+          const kulcs = child.key || "";
+          // Ha "Napi korlát "-tal kezdődik, de NEM a mai dátumú mappa, töröljük
+          if (kulcs.indexOf("Napi korlát ") === 0 && kulcs !== maiMappa) {
+            adatbazis.ref(kulcs).remove().catch(function(e) {
+              console.warn("Régi napi korlát mappa törlése sikertelen:", kulcs, e);
+            });
+          }
+        });
+      })
+      .catch(function(err) {
+        console.warn("Takarítási ellenőrzés hiba:", err);
+      });
+  }
+  
+  
 
   function szamolNapiBeadasokat(snapshot, nev, gepId) {
     let darab = 0;
@@ -566,6 +588,7 @@
 
   window.addEventListener("load", function() {
     gepAzonosito = generalGepAzonosito();
+    takaritsRegiNapiKorlatMappakat();
     const tema = getTemaParam();
     const napiMappa = getNapiKorlatMappaNev();
 
