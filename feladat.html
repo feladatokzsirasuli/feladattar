@@ -551,26 +551,55 @@
     return tema.replace(/[^a-zA-Z0-9_-]/g, "");
   }
 
+
+  function zarolNapiKorlatMiatt(napiDarab) {
+    const container = document.getElementById("tasks-container");
+    if (container) {
+      container.innerHTML =
+        '<div class="task-card" style="border: 2px solid #cc0000; background: #fef2f2; text-align: center; padding: 30px;">' +
+        '<h2 style="color: #cc0000; margin-top: 0;">⛔ Napi korlát elérve!</h2>' +
+        '<p style="font-size: 1.05rem;">Ma már beküldtél <strong>' + napiDarab + ' feladatlapot</strong> (a napi maximum ' + NAPI_MAX_FELADAT + ' db).</p>' +
+        '<p>A megoldások megtekintése és a további gyakorlás mára le van tiltva. Kérlek, folytasd holnap!</p>' +
+        '</div>';
+    }
+  }
+
   window.addEventListener("load", function() {
     gepAzonosito = generalGepAzonosito();
     const tema = getTemaParam();
-    const script = document.createElement("script");
-    script.src = tema + ".js";
-    script.onload = function() {
-      if (window.FELADAT_ADATOK) {
-        feladatAdatok = window.FELADAT_ADATOK;
-        document.getElementById("page-title").textContent = feladatAdatok.cim || "Fizika feladatlap";
-        renderAllTasks();
-        updateHeader();
-        kerjNevet();
-      } else {
-        showLoadError("A betöltött fájl nem tartalmaz érvényes feladatadatokat.");
-      }
-    };
-    script.onerror = function() {
-      showLoadError("Nem található a témakör fájlja: " + tema + ".js");
-    };
-    document.body.appendChild(script);
+    const napiMappa = getNapiKorlatMappaNev();
+
+    // Már betöltéskor ellenőrizzük, nem érte-e el a napi 2-t ez az eszköz
+    adatbazis.ref(napiMappa).once("value")
+      .then(function(snapshot) {
+        const napiDarab = szamolNapiBeadasokat(snapshot, "", gepAzonosito);
+        if (napiDarab >= NAPI_MAX_FELADAT) {
+          zarolNapiKorlatMiatt(napiDarab);
+          return;
+        }
+
+        const script = document.createElement("script");
+        script.src = tema + ".js";
+        script.onload = function() {
+          if (window.FELADAT_ADATOK) {
+            feladatAdatok = window.FELADAT_ADATOK;
+            document.getElementById("page-title").textContent = feladatAdatok.cim || "Fizika feladatlap";
+            renderAllTasks();
+            updateHeader();
+            kerjNevet();
+          } else {
+            showLoadError("A betöltött fájl nem tartalmaz érvényes feladatadatokat.");
+          }
+        };
+        script.onerror = function() {
+          showLoadError("Nem található a témakör fájlja: " + tema + ".js");
+        };
+        document.body.appendChild(script);
+      })
+      .catch(function(err) {
+        console.error("Firebase ellenőrzési hiba:", err);
+        showLoadError("Nem sikerült kapcsolódni az adatbázishoz. Kérlek, frissítsd az oldalt!");
+      });
   });
 
   function showLoadError(msg) {
@@ -595,13 +624,6 @@
     diakNeve = beirtNev.trim().replace(/\s+/g, " ");
     document.getElementById("hdr-student").textContent = diakNeve;
 
-    if (helyiZart) {
-      alert("Erről a laptopról már beküldték ezt a témakört! Gyakorolni szabad, de új pontszámot nem rögzít a rendszer.");
-      marMentve = true;
-      megjelenitSzabalyzatot();
-      return;
-    }
-
     const ellenorzoKulcs = (diakNeve + "_" + fid).toLowerCase();
     const gepKulcs = (gepAzonosito + "_" + fid).toLowerCase();
     const napiMappa = getNapiKorlatMappaNev();
@@ -614,13 +636,15 @@
       .then(function(eredmenyek) {
         const napiDarab = szamolNapiBeadasokat(eredmenyek[2], diakNeve, gepAzonosito);
 
-        if (eredmenyek[0].exists() || eredmenyek[1].exists()) {
+        if (napiDarab >= NAPI_MAX_FELADAT) {
+          zarolNapiKorlatMiatt(napiDarab);
+          return;
+        }
+
+        if (helyiZart || eredmenyek[0].exists() || eredmenyek[1].exists()) {
           alert("Figyelem! Ezt a témakört ezzel a névvel vagy erről a laptopról már korábban beküldték! Gyakorolni szabad, de új pontszámot nem rögzítek a naplóba.");
           marMentve = true;
           try { localStorage.setItem("bekuldve_" + fid, "1"); } catch (e) {}
-        } else if (napiDarab >= NAPI_MAX_FELADAT) {
-          alert("Napi korlát elérve!\n\nMa már beküldtél " + napiDarab + " feladatlapot (a napi maximum " + NAPI_MAX_FELADAT + " db). Gyakorolni most is szabad, de új pontszámot ma már nem rögzít a rendszer.");
-          marMentve = true;
         } else {
           marMentve = false;
         }
@@ -631,6 +655,10 @@
         megjelenitSzabalyzatot();
       });
   }
+
+
+
+
 
   function megjelenitSzabalyzatot() {
     const overlay = document.createElement("div");
@@ -1226,8 +1254,7 @@ let rawOpts = p.opciok || p.valaszok || [];
       .then(function(snapshot) {
         const napiDarab = szamolNapiBeadasokat(snapshot, diakNeve, gepAzonosito);
         if (napiDarab >= NAPI_MAX_FELADAT) {
-          revealPracticeButtons();
-          alert("Napi korlát elérve!\n\nMa már rögzítettél " + napiDarab + " feladatlapot, ezért ezt a 3. beküldést a rendszer nem menti el a naplóba.");
+          zarolNapiKorlatMiatt(napiDarab);
           return null;
         }
 
