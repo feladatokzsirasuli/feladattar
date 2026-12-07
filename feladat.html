@@ -469,13 +469,37 @@
   firebase.initializeApp(firebaseConfig);
   const adatbazis = firebase.database();
 
- let diakNeve = "";
+ const NAPI_MAX_FELADAT = 2;
+  let diakNeve = "";
   let gepAzonosito = "";
   let marMentve = false;
   let feladatAdatok = null;
   let reszEredmenyek = {};
   let selectedChip = null;
   let selectedGroupItem = null;
+
+  function getNapiKorlatMappaNev() {
+    const ma = new Date();
+    const ev = ma.getFullYear();
+    const ho = String(ma.getMonth() + 1).padStart(2, "0");
+    const nap = String(ma.getDate()).padStart(2, "0");
+    return "Napi korlát " + ev + "-" + ho + "-" + nap;
+  }
+
+  function szamolNapiBeadasokat(snapshot, nev, gepId) {
+    let darab = 0;
+    if (!snapshot.exists()) return darab;
+    const tisztaNev = nev.trim().toLowerCase();
+    snapshot.forEach(function(child) {
+      const adat = child.val() || {};
+      const bejegyzesNev = String(adat.nev || "").trim().toLowerCase();
+      const bejegyzesGep = String(adat.gep_id || "");
+      if ((tisztaNev && bejegyzesNev === tisztaNev) || (gepId && bejegyzesGep === gepId)) {
+        darab++;
+      }
+    });
+    return darab;
+  }
 
   function generalGepAzonosito() {
     let tarolt = "";
@@ -580,16 +604,23 @@
 
     const ellenorzoKulcs = (diakNeve + "_" + fid).toLowerCase();
     const gepKulcs = (gepAzonosito + "_" + fid).toLowerCase();
+    const napiMappa = getNapiKorlatMappaNev();
 
     Promise.all([
       adatbazis.ref("Szorgalmi").orderByChild("nev_feladat").equalTo(ellenorzoKulcs).once("value"),
-      adatbazis.ref("Szorgalmi").orderByChild("gep_feladat").equalTo(gepKulcs).once("value")
+      adatbazis.ref("Szorgalmi").orderByChild("gep_feladat").equalTo(gepKulcs).once("value"),
+      adatbazis.ref(napiMappa).once("value")
     ])
       .then(function(eredmenyek) {
+        const napiDarab = szamolNapiBeadasokat(eredmenyek[2], diakNeve, gepAzonosito);
+
         if (eredmenyek[0].exists() || eredmenyek[1].exists()) {
           alert("Figyelem! Ezt a témakört ezzel a névvel vagy erről a laptopról már korábban beküldték! Gyakorolni szabad, de új pontszámot nem rögzítek a naplóba.");
           marMentve = true;
           try { localStorage.setItem("bekuldve_" + fid, "1"); } catch (e) {}
+        } else if (napiDarab >= NAPI_MAX_FELADAT) {
+          alert("Napi korlát elérve!\n\nMa már beküldtél " + napiDarab + " feladatlapot (a napi maximum " + NAPI_MAX_FELADAT + " db). Gyakorolni most is szabad, de új pontszámot ma már nem rögzít a rendszer.");
+          marMentve = true;
         } else {
           marMentve = false;
         }
@@ -613,6 +644,7 @@
       '<li>Minden feladat megoldása után rá <strong>KELL</strong> kattintanod az <strong>Ellenőrzés</strong> gombra!</li>' +
       '<li>Az Ellenőrzés gomb megnyomása után a válaszod rögzül, azt utólag már <strong>NEM lehet módosítani</strong>!</li>' +
       '<li>A pontjaidat a rendszer automatikusan küldi a tanári naplóba, amint az összes feladatot leellenőrizted.</li>' +
+      '<li>Egy napon legfeljebb <strong>' + NAPI_MAX_FELADAT + ' feladatlapot</strong> lehet beküldeni!</li>' +
       '</ul>' +
       '<div style="text-align:center;margin-top:20px;">' +
       '<button id="btn-accept-rules" style="background:#cc0000;color:#fff;border:none;padding:12px 25px;font-size:15px;font-weight:bold;border-radius:5px;cursor:pointer;">Értettem, kezdem a feladatot!</button>' +
@@ -658,8 +690,7 @@
       if (task.leiras) html += '<p class="task-desc">' + task.leiras + '</p>';
       if (task.szituacio) html += '<div class="situation-box">' + task.szituacio + '</div>';
       if (task.svg && task.tipus !== "hotspot") html += '<div class="svg-wrapper">' + task.svg + '</div>';
-
-      html += '<div id="task-body-' + idx + '"></div>';
+html += '<div id="task-body-' + idx + '"></div>';
       html +=
         '<div class="btn-row">' +
         '<button class="btn btn-check" id="btn-check-' + idx + '">Ellenőrzés</button>' +
@@ -712,7 +743,7 @@
 
     task._parsedAnswers = answers;
     let pool = answers.slice();
-	if (Array.isArray(task.extra)) pool = pool.concat(task.extra);
+    if (Array.isArray(task.extra)) pool = pool.concat(task.extra);
     if (Array.isArray(task.szavak) && task.szavak.length >= pool.length) pool = task.szavak.slice();
     pool.sort(function() { return Math.random() - 0.5; });
 
@@ -896,8 +927,7 @@
     pts.forEach(function(p, pIdx) {
       const label = p.szam || (pIdx + 1);
       pinsHtml += '<div class="hotspot-pin" style="left:' + p.x + '%;top:' + p.y + '%;">' + label + '</div>';
-
-      let rawOpts = p.opciok || p.valaszok || [];
+let rawOpts = p.opciok || p.valaszok || [];
       let optList = rawOpts.map(function(o) {
         return typeof o === "string" ? o : (o.szoveg || "");
       });
@@ -927,7 +957,6 @@
     el.innerHTML =
       '<div class="svg-wrapper"><div class="hotspot-container">' + (task.svg || "") + pinsHtml + '</div></div>' + qHtml;
   }
-
 
   /* 7. CROSSWORD */
   function renderCrossword(task, idx, el) {
@@ -998,9 +1027,7 @@
       (fClues ? '<h4>Függőleges:</h4><ul>' + fClues + '</ul>' : '') +
       '</div></div>';
   }
-
-
-/* CHECK & SCORE */
+  /* CHECK & SCORE */
   function checkTask(task, idx) {
     const el = document.getElementById("task-body-" + idx);
     const maxPts = task.pont || 0;
@@ -1145,7 +1172,6 @@
     document.getElementById("btn-check-" + idx).disabled = true;
     document.getElementById("fb-" + idx).textContent = "Elért pontszám: " + earned + " / " + maxPts + " pont";
     document.getElementById("sol-box-" + idx).innerHTML = solText;
-
     if (!(idx in reszEredmenyek)) {
       reszEredmenyek[idx] = { elert: earned, max: maxPts };
     }
@@ -1153,7 +1179,6 @@
     checkCompletionAndSubmit();
   }
 
-  
   function retryTask(task, idx) {
     const bodyEl = document.getElementById("task-body-" + idx);
     bodyEl.innerHTML = "";
@@ -1164,7 +1189,6 @@
     else if (task.tipus === "order") renderOrder(task, idx, bodyEl);
     else if (task.tipus === "hotspot") renderHotspot(task, idx, bodyEl);
     else if (task.tipus === "crossword") renderCrossword(task, idx, bodyEl);
-
     document.getElementById("btn-check-" + idx).disabled = false;
     document.getElementById("fb-" + idx).textContent = "";
     document.getElementById("sol-box-" + idx).style.display = "none";
@@ -1177,10 +1201,9 @@
     });
   }
 
-function checkCompletionAndSubmit() {
+  function checkCompletionAndSubmit() {
     const totalTasks = feladatAdatok.feladatok.length;
     if (Object.keys(reszEredmenyek).length < totalTasks) return;
-
     if (marMentve) {
       revealPracticeButtons();
       return;
@@ -1196,25 +1219,46 @@ function checkCompletionAndSubmit() {
     marMentve = true;
     const fid = feladatAdatok.feladat_id || ("h5p_" + getTemaParam());
     const fname = feladatAdatok.feladat || getTemaParam();
+    const napiMappa = getNapiKorlatMappaNev();
+    const idobelyegMost = new Date().toLocaleString("hu-HU");
 
-    const vegsoEredmeny = {
-      name: diakNeve,
-      feladat_id: fid,
-      nev_feladat: (diakNeve + "_" + fid).toLowerCase(),
-      gep_id: gepAzonosito,
-      gep_feladat: (gepAzonosito + "_" + fid).toLowerCase(),
-      score: vegsoElertPont,
-      max_score: vegsoMaxPont,
-      feladat: fname,
-      idobelyeg: new Date().toLocaleString("hu-HU")
-    };
+    adatbazis.ref(napiMappa).once("value")
+      .then(function(snapshot) {
+        const napiDarab = szamolNapiBeadasokat(snapshot, diakNeve, gepAzonosito);
+        if (napiDarab >= NAPI_MAX_FELADAT) {
+          revealPracticeButtons();
+          alert("Napi korlát elérve!\n\nMa már rögzítettél " + napiDarab + " feladatlapot, ezért ezt a 3. beküldést a rendszer nem menti el a naplóba.");
+          return null;
+        }
 
-    try { localStorage.setItem("bekuldve_" + fid, "1"); } catch (e) {}
+        const vegsoEredmeny = {
+          name: diakNeve,
+          feladat_id: fid,
+          nev_feladat: (diakNeve + "_" + fid).toLowerCase(),
+          gep_id: gepAzonosito,
+          gep_feladat: (gepAzonosito + "_" + fid).toLowerCase(),
+          score: vegsoElertPont,
+          max_score: vegsoMaxPont,
+          feladat: fname,
+          idobelyeg: idobelyegMost
+        };
 
-    adatbazis.ref("Szorgalmi").push(vegsoEredmeny)
-      .then(function() {
-        revealPracticeButtons();
-        alert("Köszönöm! A teljes feladatsort befejezted. A végső elért pontszámodat (" + vegsoElertPont + " / " + vegsoMaxPont + ") sikeresen rögzítettem a naplóba.\n\nMostantól átnézheted a hibáidat a feladatok alatt!");
+        const napiBejegyzes = {
+          nev: diakNeve,
+          gep_id: gepAzonosito,
+          feladat_id: fid,
+          idobelyeg: idobelyegMost
+        };
+
+        try { localStorage.setItem("bekuldve_" + fid, "1"); } catch (e) {}
+
+        return Promise.all([
+          adatbazis.ref("Szorgalmi").push(vegsoEredmeny),
+          adatbazis.ref(napiMappa).push(napiBejegyzes)
+        ]).then(function() {
+          revealPracticeButtons();
+          alert("Köszönöm! A teljes feladatsort befejezted. A végső elért pontszámodat (" + vegsoElertPont + " / " + vegsoMaxPont + ") sikeresen rögzítettem a naplóba.\n\nMostantól átnézheted a hibáidat a feladatok alatt!");
+        });
       })
       .catch(function(error) {
         console.error("Firebase küldési hiba:", error);
