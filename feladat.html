@@ -679,10 +679,6 @@
       });
   }
 
-
-
-
-
   function megjelenitSzabalyzatot() {
     const overlay = document.createElement("div");
     overlay.id = "szabalyzat-modal-overlay";
@@ -1252,9 +1248,16 @@ let rawOpts = p.opciok || p.valaszok || [];
     });
   }
 
-  function checkCompletionAndSubmit() {
+function checkCompletionAndSubmit() {
     const totalTasks = feladatAdatok.feladatok.length;
     if (Object.keys(reszEredmenyek).length < totalTasks) return;
+
+    // VÉDŐHÁLÓ: Ha valamiért nincs érvényes név, bekérés előtt pótoljuk!
+    if (!diakNeve || !ervenyesMagyarNev(diakNeve)) {
+      kerjNevet();
+      if (!diakNeve || !ervenyesMagyarNev(diakNeve)) return;
+    }
+
     if (marMentve) {
       revealPracticeButtons();
       return;
