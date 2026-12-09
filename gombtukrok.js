@@ -18,25 +18,20 @@ window.FELADAT_ADATOK = {
       pont: 3,
       leiras: "Tanulmányozd a homorú tükör sugármenetét mutató ábrát! Kattints a számozott pontokra, és válaszd ki a megfelelő megnevezést vagy fénysugár-tulajdonságot!",
       svg: `<svg viewBox="0 0 500 260" xmlns="http://w3.org" style="background:#f8fafc; border-radius:8px; border:1px solid #cbd5e1; width:100%; max-width:500px; display:block; margin:auto;">
-        <!-- Optikai tengely -->
         <line x1="20" y1="130" x2="470" y2="130" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
         <text x="25" y="122" font-size="11" fill="#475569" font-family="sans-serif">optikai tengely</text>
-        <!-- Homorú tükör -->
         <path d="M 400 30 Q 445 130 400 230" fill="none" stroke="#0284c7" stroke-width="5"/>
         <path d="M 405 30 Q 450 130 405 230" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3"/>
-        <!-- Nevezetes pontok -->
         <circle cx="140" cy="130" r="4.5" fill="#dc2626"/>
         <text x="135" y="150" font-size="13" font-weight="bold" fill="#dc2626" font-family="sans-serif">G</text>
         <circle cx="280" cy="130" r="4.5" fill="#dc2626"/>
         <text x="276" y="150" font-size="13" font-weight="bold" fill="#dc2626" font-family="sans-serif">F</text>
         <circle cx="422.5" cy="130" r="4.5" fill="#dc2626"/>
         <text x="430" y="135" font-size="13" font-weight="bold" fill="#dc2626" font-family="sans-serif">O</text>
-        <!-- Beeső és visszaverődő sugár -->
         <line x1="60" y1="65" x2="412" y2="65" stroke="#eab308" stroke-width="2.5"/>
         <polygon points="220,65 210,60 210,70" fill="#eab308"/>
         <line x1="412" y1="65" x2="215" y2="162" stroke="#f97316" stroke-width="2.5"/>
         <polygon points="315,113 326,112 321,103" fill="#f97316"/>
-        <!-- Jelölések a hotspotokhoz -->
         <circle cx="140" cy="130" r="11" fill="rgba(220,38,38,0.18)" stroke="#dc2626" stroke-width="1.5"/>
         <circle cx="280" cy="130" r="11" fill="rgba(220,38,38,0.18)" stroke="#dc2626" stroke-width="1.5"/>
         <circle cx="345" cy="98" r="11" fill="rgba(249,115,22,0.2)" stroke="#f97316" stroke-width="1.5"/>
@@ -84,30 +79,29 @@ window.FELADAT_ADATOK = {
       ]
     },
     {
-      cim: "4. Képszerkesztés lépésről lépésre",
+      cim: "4. Képváltozás a tárgy közeledésekor",
       tipus: "order",
       pont: 3,
-      leiras: "Állítsd helyes sorrendbe a képszerkesztés lépéseit, ha egy homorú tükör görbületi középpontján kívül elhelyezett tárgy képét szeretnénk megszerkeszteni!",
-      svg: `<svg viewBox="0 0 460 180" xmlns="http://w3.org" style="background:#f8fafc; border-radius:8px; border:1px solid #cbd5e1; width:100%; max-width:460px; display:block; margin:auto;">
-        <line x1="20" y1="100" x2="430" y2="100" stroke="#64748b" stroke-width="1.5"/>
-        <path d="M 380 20 Q 415 100 380 180" fill="none" stroke="#0284c7" stroke-width="4"/>
-        <circle cx="160" cy="100" r="3.5" fill="#dc2626"/>
-        <text x="155" y="118" font-size="12" font-weight="bold" fill="#dc2626" font-family="sans-serif">G</text>
-        <circle cx="278" cy="100" r="3.5" fill="#dc2626"/>
-        <text x="274" y="118" font-size="12" font-weight="bold" fill="#dc2626" font-family="sans-serif">F</text>
-        <circle cx="397" cy="100" r="3.5" fill="#dc2626"/>
-        <text x="404" y="104" font-size="12" font-weight="bold" fill="#dc2626" font-family="sans-serif">O</text>
-        <!-- Tárgy -->
-        <line x1="90" y1="100" x2="90" y2="45" stroke="#16a34a" stroke-width="3"/>
-        <polygon points="90,40 85,50 95,50" fill="#16a34a"/>
-        <text x="82" y="118" font-size="12" font-weight="bold" fill="#16a34a" font-family="sans-serif">T</text>
+      leiras: "Egy égő gyertyát nagy távolságból (a görbületi középponton kívülről) egyre közelebb viszünk egy homorú tükörhöz. Állítsd helyes sorrendbe a megfigyelhető képeket a távolitól a legközelebbi helyzetig!",
+      svg: `<svg viewBox="0 0 460 150" xmlns="http://w3.org" style="background:#f8fafc; border-radius:8px; border:1px solid #cbd5e1; width:100%; max-width:460px; display:block; margin:auto;">
+        <line x1="20" y1="85" x2="430" y2="85" stroke="#64748b" stroke-width="1.5"/>
+        <path d="M 380 15 Q 415 85 380 140" fill="none" stroke="#0284c7" stroke-width="4"/>
+        <circle cx="150" cy="85" r="3.5" fill="#dc2626"/>
+        <text x="145" y="103" font-size="12" font-weight="bold" fill="#dc2626" font-family="sans-serif">G</text>
+        <circle cx="274" cy="85" r="3.5" fill="#dc2626"/>
+        <text x="270" y="103" font-size="12" font-weight="bold" fill="#dc2626" font-family="sans-serif">F</text>
+        <circle cx="397" cy="85" r="3.5" fill="#dc2626"/>
+        <text x="404" y="89" font-size="12" font-weight="bold" fill="#dc2626" font-family="sans-serif">O</text>
+        <line x1="60" y1="65" x2="340" y2="65" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/>
+        <polygon points="345,65 335,60 335,70" fill="#16a34a"/>
+        <text x="130" y="55" font-size="11" fill="#15803d" font-family="sans-serif">A tárgy közeledése a tükör felé</text>
       </svg>`,
       lepesek: [
-        "Megrajzoljuk az optikai tengelyt, a homorú tükröt, valamint kijelöljük az O, F és G nevezetes pontokat.",
-        "A G ponton kívülre berajzoljuk az optikai tengelyre merőleges tárgyat (T).",
-        "A tárgy csúcspontjából az optikai tengellyel párhuzamos fénysugarat indítunk, amely a tükörről a fókuszponton (F) át verődik vissza.",
-        "A tárgy csúcspontjából a fókuszponton (F) átmenő fénysugarat indítunk, amely a tükörről az optikai tengellyel párhuzamosan verődik vissza.",
-        "A két visszavert fénysugár metszéspontjában megrajzoljuk a valódi, fordított állású és kicsinyített képet."
+        "A görbületi középponton (G) kívülről indulva a tükör valódi, fordított állású és kicsinyített képet alkot.",
+        "Pontosan a görbületi középpontba (G) érve a valódi, fordított kép mérete megegyezik a gyertya méretével.",
+        "A G és F pontok közé érve a valódi, fordított állású kép nagyítottá válik.",
+        "Pontosan a fókuszpontba (F) helyezve a gyertyát, a visszavert sugarak párhuzamosak lesznek, így nem keletkezik kép.",
+        "A fókuszponton (F) belülre kerülve a tükör mögött látszólagos, egyenes állású, nagyított kép jelenik meg."
       ]
     },
     {
