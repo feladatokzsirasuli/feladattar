@@ -9,7 +9,7 @@ window.FELADAT_ADATOK = {
       tipus: "drag_words",
       pont: 4,
       leiras: "Egészítsd ki a gömbtükrökről szóló összefoglalót a megfelelő szakkifejezések helyére húzásával!",
-      szoveg: "A gömbtükrök olyan tükröző felületek, amelyek egy gömb *gömbsüveg* alakú részéből származnak. Ha a gömb belső felülete tükröz, *homorú* tükörről beszélünk, amely az optikai tengellyel párhuzamos fénysugarakat egy pontba gyűjti össze. Ezt a pontot *fókuszpontnak* nevezzük, távolsága a tükörtől a *görbületi* sugár fele. A külső felületén tükröző domború tükör ezzel szemben *széttartóvá* teszi a ráeső párhuzamos fénynyalábot.",
+      szoveg: "A gömbtükrök olyan tükröző felületek, amelyek egy gömb *gömbsüveg* alakú részéből származnak. Ha a gömb belső felülete tükröz, *homorú* tükörről beszélünk, amely az optikai tengellyel párhuzamos fénysugarakat egy pontba gyűjti össze. Ezt a pontot *fókuszpontnak* nevezzük, távolsága a tükörtől a *sugár*  fele. A külső felületén tükröző domború tükör ezzel szemben *széttartóvá* teszi a ráeső párhuzamos fénynyalábot.",
       extra: ["sík", "kétszerese", "félgömb", "párhuzamossá"]
     },
     {
@@ -124,7 +124,7 @@ window.FELADAT_ADATOK = {
       pont: 3,
       szituacio: "Az autók jobb oldali visszapillantó tükrének alsó sarkában gyakran ez a figyelmeztetés olvasható: „A tükörben látható tárgyak közelebb vannak, mint amilyennek látszanak.” Mivel a tükör domború felületű, nagy területet képes belátni, így csökkenti a holtteret. Ugyanakkor a tárgyakról alkotott képe kisebb, mint a valóságos méretük, amit az agyunk automatikusan úgy értelmez, mintha a mögöttünk haladó autó még messzebb lenne.",
       leiras: "A szöveg és a fizikai ismereteid alapján egészítsd ki a következtetéseket a pontos szavak beírásával!",
-      szoveg: "A visszapillantó tükör azért domború, mert így megnöveli a vezető [látómezejét|látóterét]. A tükör által alkotott kép minden esetben [kicsinyített|kisebb], egyenes állású és [látszólagos|virtuális], ezért nem fogható fel ernyőn. Mivel a tárgyak képe a valóságosnál kisebbnek látszik, a sofőr könnyen túl [messzinek|távolinak] becsülheti a mögötte érkező jármű távolságát."
+      szoveg: "A visszapillantó tükör azért domború, mert így megnöveli a vezető látóterét. A tükör által alkotott kép nagysága minden esetben [kicsinyített|kisebb], [egyenes] állású, a természete pedig [látszólagos|virtuális], ezért nem fogható fel ernyőn. Mivel a tárgyak képe a valóságosnál kisebbnek látszik, a sofőr könnyen túl [messzinek|távolinak] becsülheti a mögötte érkező jármű távolságát."
     }
   ]
 };
