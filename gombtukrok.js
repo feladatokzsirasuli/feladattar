@@ -124,7 +124,7 @@ window.FELADAT_ADATOK = {
       pont: 3,
       szituacio: "Az autók jobb oldali visszapillantó tükrének alsó sarkában gyakran ez a figyelmeztetés olvasható: „A tükörben látható tárgyak közelebb vannak, mint amilyennek látszanak.” Mivel a tükör domború felületű, nagy területet képes belátni, így csökkenti a holtteret. Ugyanakkor a tárgyakról alkotott képe kisebb, mint a valóságos méretük, amit az agyunk automatikusan úgy értelmez, mintha a mögöttünk haladó autó még messzebb lenne.",
       leiras: "A szöveg és a fizikai ismereteid alapján egészítsd ki a következtetéseket a pontos szavak beírásával!",
-      szoveg: "A visszapillantó tükör azért domború, mert így megnöveli a vezető látóterét. A tükör által alkotott kép nagysága minden esetben [kicsinyített|kisebb], [egyenes] állású, a természete pedig [látszólagos|virtuális], ezért nem fogható fel ernyőn. Mivel a tárgyak képe a valóságosnál kisebbnek látszik, a sofőr könnyen túl [messzinek|távolinak] becsülheti a mögötte érkező jármű távolságát."
+      szoveg: "A visszapillantó tükör azért domború, mert így megnöveli a vezető látóterét. A tükör által alkotott kép nagysága minden esetben [kicsinyített|kisebb], [egyenes|azonos|megegyező] állású, a természete pedig [látszólagos|virtuális], ezért nem fogható fel ernyőn. Mivel a tárgyak képe a valóságosnál kisebbnek látszik, a sofőr könnyen túl [messzinek|távolinak] becsülheti a mögötte érkező jármű távolságát."
     }
   ]
 };
