@@ -96,12 +96,26 @@ window.FELADAT_ADATOK = {
       ]
     },
     {
-      cim: "5. Gyakorlati alkalmazások és képalkotási törvények (Kompetencia)",
+      cim: "5. Síktükör és a periszkóp működése (Kompetencia)",
       tipus: "blanks",
       pont: 6,
-      leiras: "Olvasd el a hétköznapi helyzeteket, és írd be a hiányzó fizikai szakkifejezéseket!",
-      szituacio: "Egy mentőautó elején a 'MENTŐ' feliratot tükörírással festik fel, az üzletek sarkában pedig gömbölyű biztonsági tükröket szerelnek fel a lopások megelőzésére.",
-      szoveg: "Az előtted haladó autó vezetője a visszapillantó [síktükörbe|síktükörben] nézve azért tudja helyesen elolvasni a mentőautó feliratát, mert a tükör a jobb és bal oldalt felcseréli, vagyis a kép [oldalhelytelen|tükörfordított]. A síktükörben látott kép nem fogható fel ernyőn, mert a fénysugarak nem valóban metszik egymást, csak a meghosszabbításuk, ezért ezt [látszólagos|virtuális] képnek nevezzük. Ezzel szemben a bolt sarkában lévő biztonsági tükör egy [domború] tükör, amely a beeső fénysugarakat szétszórja, így sokkal nagyobb [látóteret|térrészt] képes belátni, miközben a tárgyakról mindig [kicsinyített] képet mutat."
+      leiras: "Elemezd a periszkóp ábráját és a síktükör képalkotását, majd írd be a hiányzó fizikai szakkifejezéseket vagy számértékeket!",
+      szituacio: "Egy fürdőszobai síktükör előtt állva megfigyeljük a tükörképünket, majd egy házilag barkácsolt periszkóppal (búvárnaszád-tükörrel) egy magas fal mögé lesünk be.",
+      svg: `<svg viewBox="0 0 360 220" width="100%" style="max-width:360px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; display:block; margin: 10px auto;">
+        <polyline points="140,20 140,150 260,150" fill="none" stroke="#475569" stroke-width="4" />
+        <polyline points="200,70 200,200 260,200" fill="none" stroke="#475569" stroke-width="4" />
+        <line x1="145" y1="25" x2="195" y2="75" stroke="#0284c7" stroke-width="4" />
+        <line x1="145" y1="145" x2="195" y2="195" stroke="#0284c7" stroke-width="4" />
+        <line x1="60" y1="50" x2="170" y2="50" stroke="#ef4444" stroke-width="2" />
+        <line x1="170" y1="50" x2="170" y2="170" stroke="#ef4444" stroke-width="2" />
+        <line x1="170" y1="170" x2="250" y2="170" stroke="#ef4444" stroke-width="2" />
+        <polygon points="105,45 115,50 105,55" fill="#ef4444" />
+        <polygon points="165,110 170,120 175,110" fill="#ef4444" />
+        <polygon points="225,165 235,170 225,175" fill="#ef4444" />
+        <circle cx="275" cy="170" r="8" fill="none" stroke="#0f172a" stroke-width="2" />
+        <circle cx="273" cy="170" r="3" fill="#0f172a" />
+      </svg>`,
+      szoveg: "Ha a fürdőszobai síktükörtől 1,5 méterre állunk, akkor a tükörképünk a tükör mögött pontosan [1,5|1.5] méter távolságra látszik, és a képtávolság mindig megegyezik a [tárgytávolsággal]. Mivel a fénysugarak nem valóban metszik egymást, csak a meghosszabbításuk, a kép ernyőn nem fogható fel, ezért [látszólagos|virtuális] képnek nevezzük, emellett pedig [oldalhelytelen|tükörfordított] (a jobb és a bal oldal felcserélődik). A periszkóp csövébe két egymással [párhuzamos] síktükröt építenek be, amelyek a cső tengelyével [45] fokos szöget zárnak be, így a fénykétszeri visszaverődés után jut a szemünkbe."
     },
     {
       cim: "6. Képalkotás szerkesztése lépésről lépésre (Kompetencia)",
