@@ -101,7 +101,7 @@ window.FELADAT_ADATOK = {
   pont: 6,
   leiras: "Olvasd el a leírást a síktükör képalkotásáról és a periszkópról, majd írd be a hiányzó fizikai szakkifejezéseket vagy számértékeket!",
   szituacio: "Egy fürdőszobai síktükör előtt állva megfigyeljük a tükörképünket, majd egy házilag barkácsolt periszkóppal egy magas fal mögé lesünk be.",
-  <svg viewBox="0 0 360 220" width="100%" style="max-width:360px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; display:block; margin: 10px auto;">
+  svg: <svg viewBox="0 0 360 220" width="100%" style="max-width:360px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; display:block; margin: 10px auto;">
   <!-- Periszkóp cső falai (Z-alakú) -->
   <polyline points="80,20 200,20 200,140 260,140" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" />
   <polyline points="80,80 140,80 140,200 260,200" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" />
