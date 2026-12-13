@@ -7,8 +7,8 @@ window.FELADAT_ADATOK = {
       cim: "1. A fény terjedése, hatásai és árnyékjelenségek",
       tipus: "drag_words",
       pont: 5,
-      leiras: "Húzd a megfelelő szavakat a szöveg üres helyeire! Vigyázz, vannak felesleges, zavaró szavak is.",
-      szoveg: "A fény egynemű, átlátszó közegben *egyenes* vonalban terjed. Ezt bizonyítja a *sötétkamra* működése és az árnyékok keletkezése is. Ha egy kiterjedt fényforrás elé átlátszatlan testet teszünk, akkor a teljes árnyék körül *félárnyék* is kialakul. A fény energiát szállít: a növények leveleiben *kémiai* hatást vált ki a fotoszintézis során, míg a napelemekben *elektromos* hatást figyelhetünk meg.",
+      leiras: "Tedd a megfelelő szavakat a szöveg üres helyeire! (Kattints a kiválasztott szóra, majd arra ahelyre, ahová tenni akarod!) Vigyázz, vannak felesleges, zavaró szavak is.",
+      szoveg: "A fény átlátszó közegben *egyenes* vonalban terjed. Ezt bizonyítják a nem átlátszó anyagok mögött keletkező *árnyékok* is. Ha egy kiterjedt fényforrás elé átlátszatlan testet teszünk, akkor a teljes árnyék körül *félárnyék* is kialakul. A fény energiát szállít: a növények leveleiben *kémiai* hatást vált ki a fotoszintézis során, míg a napelemekben *elektromos* hatást figyelhetünk meg.",
       extra: ["görbe", "távcső", "szóródás", "mágneses", "hő"]
     },
     {
@@ -96,11 +96,11 @@ window.FELADAT_ADATOK = {
       ]
     },
     {
-      cim: "5. Síktükör és a periszkóp működése (Kompetencia)",
+      cim: "5. Síktükör működése",
       tipus: "blanks",
       pont: 6,
       leiras: "Elemezd a periszkóp ábráját és a síktükör képalkotását, majd írd be a hiányzó fizikai szakkifejezéseket vagy számértékeket!",
-      szituacio: "Egy fürdőszobai síktükör előtt állva megfigyeljük a tükörképünket, majd egy házilag barkácsolt periszkóppal (búvárnaszád-tükörrel) egy magas fal mögé lesünk be.",
+      szituacio: "Egy fürdőszobai síktükör előtt állva megfigyeljük a tükörképünket, majd egy házilag barkácsolt periszkóppal egy magas fal mögé lesünk be.",
       svg: `<svg viewBox="0 0 360 220" width="100%" style="max-width:360px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; display:block; margin: 10px auto;">
         <polyline points="140,20 140,150 260,150" fill="none" stroke="#475569" stroke-width="4" />
         <polyline points="200,70 200,200 260,200" fill="none" stroke="#475569" stroke-width="4" />
@@ -115,7 +115,8 @@ window.FELADAT_ADATOK = {
         <circle cx="275" cy="170" r="8" fill="none" stroke="#0f172a" stroke-width="2" />
         <circle cx="273" cy="170" r="3" fill="#0f172a" />
       </svg>`,
-      szoveg: "Ha a fürdőszobai síktükörtől 1,5 méterre állunk, akkor a tükörképünk a tükör mögött pontosan [1,5|1.5] méter távolságra látszik, és a képtávolság mindig megegyezik a [tárgytávolsággal]. Mivel a fénysugarak nem valóban metszik egymást, csak a meghosszabbításuk, a kép ernyőn nem fogható fel, ezért [látszólagos|virtuális] képnek nevezzük, emellett pedig [oldalhelytelen|tükörfordított] (a jobb és a bal oldal felcserélődik). A periszkóp csövébe két egymással [párhuzamos] síktükröt építenek be, amelyek a cső tengelyével [45] fokos szöget zárnak be, így a fénykétszeri visszaverődés után jut a szemünkbe."
+      szoveg: "Ha a fürdőszobai síktükörtől 1,5 méterre állunk, akkor a tükörképünk a tükör mögött pontosan [1,5|1.5] méter távolságra látszik, és a képtávolság mindig megegyezik a [tárgytávolsággal]. Mivel a fénysugarak nem valóban metszik egymást, csak a meghosszabbításuk, a kép ernyőn nem fogható fel, ezért [látszólagos|virtuális] képnek nevezzük. A tükörben látott kép nagysága [ugyanakkora], mint a tükör előtt álló ember nagysága. 
+	  A rajzon látható [periszkóp] csövébe két egymással [párhuzamos] helyzetű síktükröt építenek be, amelyek a cső tengelyével 45 fokos szöget zárnak be, így a fény kétszeri visszaverődés után jut a szemünkbe."
     },
     {
       cim: "6. Képalkotás szerkesztése lépésről lépésre (Kompetencia)",
