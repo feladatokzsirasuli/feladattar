@@ -118,7 +118,7 @@ window.FELADAT_ADATOK = {
   </svg>`,
   szoveg: "Ha a fürdőszobai síktükörtől 1,5 méterre állunk, akkor a tükörképünk a tükör mögött pontosan [1,5|1.5] méter távolságra látszik, és a képtávolság mindig megegyezik a [tárgytávolsággal]. Mivel a fénysugarak nem valóban metszik egymást, csak a meghosszabbításuk, a kép ernyőn nem fogható fel, ezért [látszólagos|virtuális] képnek nevezzük. A tükörben látott kép nagysága [ugyanakkora|megegyező], mint a tükör előtt álló ember nagysága. A rajzon látható [periszkóp] csövébe két egymással [párhuzamos] helyzetű síktükröt építenek be, amelyek a cső tengelyével 45 fokos szöget zárnak be, így a fény kétszeri visszaverődés után jut a szemünkbe."
 },
-
+    }
     
       cim: "6. Képalkotás szerkesztése lépésről lépésre (Kompetencia)",
       tipus: "order",
