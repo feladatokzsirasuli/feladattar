@@ -95,40 +95,31 @@ window.FELADAT_ADATOK = {
         }
       ]
     },
-    {
-     cim: "5. Síktükör működése",
+
+{
+  cim: "5. Síktükör működése",
   tipus: "blanks",
   pont: 6,
-  leiras: "Olvasd el a leírást a síktükör képalkotásáról és a periszkópról, majd írd be a hiányzó fizikai szakkifejezéseket vagy számértékeket!",
+  leiras: "Elemezd az ábrát és a síktükör képalkotását, majd írd be a hiányzó fizikai kifejezéseket vagy számértékeket!",
   szituacio: "Egy fürdőszobai síktükör előtt állva megfigyeljük a tükörképünket, majd egy házilag barkácsolt periszkóppal egy magas fal mögé lesünk be.",
-  svg: <svg viewBox="0 0 360 220" width="100%" style="max-width:360px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; display:block; margin: 10px auto;">
-  <!-- Periszkóp cső falai (Z-alakú) -->
-  <polyline points="80,20 200,20 200,140 260,140" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" />
-  <polyline points="80,80 140,80 140,200 260,200" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" />
-
-  <!-- Felső 45°-os tükör (fényes kék felület + sötét hátlap) -->
-  <line x1="145" y1="25" x2="195" y2="75" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
-  <line x1="148" y1="22" x2="198" y2="72" stroke="#1e293b" stroke-width="2" />
-
-  <!-- Alsó 45°-os tükör (fényes kék felület + sötét hátlap) -->
-  <line x1="145" y1="145" x2="195" y2="195" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
-  <line x1="142" y1="148" x2="192" y2="198" stroke="#1e293b" stroke-width="2" />
-
-  <!-- Fénysugár útja (pontos visszaverődés (170,50) és (170,170) pontokban) -->
-  <polyline points="40,50 170,50 170,170 265,170" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linejoin="round" />
-
-  <!-- Irányjelző nyilak a fénysugáron -->
-  <polygon points="100,45 112,50 100,55" fill="#ef4444" />
-  <polygon points="165,105 170,117 175,105" fill="#ef4444" />
-  <polygon points="225,165 237,170 225,175" fill="#ef4444" />
-
-  <!-- Megfigyelő szeme -->
-  <path d="M 275 170 Q 288 158 300 170 Q 288 182 275 170 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
-  <circle cx="284" cy="170" r="4" fill="#0f172a" />
-  </svg>,
- szoveg: "Ha a fürdőszobai síktükörtől 1,5 méterre állunk, akkor a tükörképünk a tükör mögött pontosan [1,5|1.5] méter távolságra látszik, és a képtávolság mindig megegyezik a [tárgytávolsággal]. Mivel a fénysugarak nem valóban metszik egymást, csak a meghosszabbításuk, a kép ernyőn nem fogható fel, ezért [látszólagos|virtuális] képnek nevezzük. A tükörben látott kép nagysága [ugyanakkora], mint a tükör előtt álló ember nagysága. A fal mögé leséshez használt [periszkóp] csövébe két egymással [párhuzamos] helyzetű síktükröt építenek be, amelyek a cső tengelyével 45 fokos szöget zárnak be, így a fény kétszeri visszaverődés után jut a szemünkbe."
+  svg: `<svg viewBox="0 0 360 220" width="100%" style="max-width:360px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; display:block; margin: 10px auto;">
+    <polyline points="80,20 200,20 200,140 260,140" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" />
+    <polyline points="80,80 140,80 140,200 260,200" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" />
+    <line x1="145" y1="25" x2="195" y2="75" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+    <line x1="148" y1="22" x2="198" y2="72" stroke="#1e293b" stroke-width="2" />
+    <line x1="145" y1="145" x2="195" y2="195" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+    <line x1="142" y1="148" x2="192" y2="198" stroke="#1e293b" stroke-width="2" />
+    <polyline points="40,50 170,50 170,170 265,170" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linejoin="round" />
+    <polygon points="100,45 112,50 100,55" fill="#ef4444" />
+    <polygon points="165,105 170,117 175,105" fill="#ef4444" />
+    <polygon points="225,165 237,170 225,175" fill="#ef4444" />
+    <path d="M 275 170 Q 288 158 300 170 Q 288 182 275 170 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+    <circle cx="284" cy="170" r="4" fill="#0f172a" />
+  </svg>`,
+  szoveg: "Ha a fürdőszobai síktükörtől 1,5 méterre állunk, akkor a tükörképünk a tükör mögött pontosan [1,5|1.5] méter távolságra látszik, és a képtávolság mindig megegyezik a [tárgytávolsággal]. Mivel a fénysugarak nem valóban metszik egymást, csak a meghosszabbításuk, a kép ernyőn nem fogható fel, ezért [látszólagos|virtuális] képnek nevezzük. A tükörben látott kép nagysága [ugyanakkora|megegyező], mint a tükör előtt álló ember nagysága. A rajzon látható [periszkóp] csövébe két egymással [párhuzamos] helyzetű síktükröt építenek be, amelyek a cső tengelyével 45 fokos szöget zárnak be, így a fény kétszeri visszaverődés után jut a szemünkbe."
 },
-    {
+
+    
       cim: "6. Képalkotás szerkesztése lépésről lépésre (Kompetencia)",
       tipus: "order",
       pont: 4,
